@@ -154,8 +154,47 @@ select {
   color: #68748a;
 }
 
-#measurement-coordinates {
+#measurement-coordinates,
+#center-coordinates {
   color: #68748a;
+}
+
+.selection-mode {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.mode-button {
+  padding: 8px 12px;
+  border: 1px solid #abb5c5;
+  border-radius: 6px;
+  background: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+.mode-button.active {
+  color: white;
+  background: #344a70;
+  border-color: #344a70;
+}
+
+.center-marker {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 3px solid #ff7b54;
+  border-radius: 50%;
+  background: rgba(255, 123, 84, 0.28);
+  box-shadow: 0 0 0 2px rgba(23, 32, 51, 0.9);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.center-correct-marker {
+  border-color: #9b72f5;
+  background: rgba(155, 114, 245, 0.22);
 }
 
 .measurement-result {
@@ -172,6 +211,24 @@ select {
 }
 
 .measurement-result.fail {
+  color: #873b32;
+  background: #fff0ed;
+  border: 1px solid #efb3a9;
+}
+
+.point-result {
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.point-result.pass {
+  color: #155e45;
+  background: #def7ec;
+  border: 1px solid #91dabd;
+}
+
+.point-result.fail {
   color: #873b32;
   background: #fff0ed;
   border: 1px solid #efb3a9;

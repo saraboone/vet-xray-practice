@@ -30,16 +30,27 @@
           <div id="image-wrap" class="image-wrap">
             <img id="xray-image" alt="Selected x-ray view" />
             <span id="measurement-marker" class="measurement-marker" hidden aria-hidden="true"></span>
-            <span id="correct-marker" class="correct-marker" hidden aria-hidden="true"></span>
-            <span id="tolerance-ring" class="tolerance-ring" hidden aria-hidden="true"></span>
+            <span id="correct-measurement-marker" class="correct-marker measurement-correct-marker" hidden aria-hidden="true"></span>
+            <span id="measurement-tolerance-ring" class="tolerance-ring" hidden aria-hidden="true"></span>
+            <span id="center-marker" class="center-marker" hidden aria-hidden="true"></span>
+            <span id="correct-center-marker" class="correct-marker center-correct-marker" hidden aria-hidden="true"></span>
+            <span id="center-tolerance-ring" class="tolerance-ring" hidden aria-hidden="true"></span>
           </div>
         </figure>
 
-        <div id="measurement-result" class="measurement-result" hidden aria-live="polite"></div>
+        <div class="selection-mode" aria-label="Point selection mode">
+          <button id="measure-mode" type="button" class="mode-button active" aria-pressed="true">Measurement location</button>
+          <button id="center-mode" type="button" class="mode-button" aria-pressed="false">Central beam location</button>
+        </div>
+
+        <div id="measurement-result" class="point-result measurement-result" hidden aria-live="polite"></div>
+        <div id="center-result" class="point-result center-result" hidden aria-live="polite"></div>
 
         <div class="selection-controls">
           <button id="clear-measurement" type="button" disabled>Clear measurement point</button>
           <span id="measurement-coordinates">No measurement point selected</span>
+          <button id="clear-center" type="button" disabled>Clear central beam point</button>
+          <span id="center-coordinates">No central beam point selected</span>
         </div>
       </section>
 
