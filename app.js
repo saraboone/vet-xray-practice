@@ -157,7 +157,7 @@ function renderCenterMarker() {
     correctCenterMarker.hidden = true;
     centerToleranceRing.hidden = true;
     centerResult.hidden = true;
-    centerResult.className = "center-result";
+    centerResult.className = "point-result center-result";
     clearCenterButton.disabled = true;
     centerCoordinates.textContent = "No center point selected";
     return;
@@ -192,9 +192,16 @@ function renderCenterMarker() {
   centerCoordinates.textContent = `Center point: x ${centerPoint.x}, y ${centerPoint.y}`;
 
   if (centerGrade) {
-    centerResult.className = `center-result ${centerGrade.pass ? "pass" : "fail"}`;
-    centerResult.textContent = centerGrade.message;
+    const dx = centerPoint.x - correct.x;
+    const dy = centerPoint.y - correct.y;
+    const distance = Math.sqrt(dx * dx + dy * dy);
+
+    centerResult.className = `point-result center-result ${centerGrade.pass ? "pass" : "fail"}`;
+    centerResult.textContent = centerGrade.pass
+      ? `Correct — ${Math.round(distance)} px from the center location (within the ${tolerance} px tolerance).`
+      : activeView.feedback?.center || "That center location is not correct.";
   }
+  updateFeedbackVisibility();
 }
 
 function renderBorders() {
@@ -339,7 +346,7 @@ imageWrap.addEventListener("click", (event) => {
     measurementGrade = {
       pass,
       message: pass
-        ? `Correct — ${Math.round(distance)} px from the measurement location (within the ${tolerance} px tolerance).`
+        ? `Correct.`
         : activeView.feedback?.measurement || "That measurement location is not correct.",
     };
 

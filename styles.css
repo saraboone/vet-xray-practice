@@ -221,6 +221,7 @@ select {
 }
 
 .point-result {
+  margin-top: 12px;
   padding: 12px 14px;
   border-radius: 8px;
   font-weight: 700;
