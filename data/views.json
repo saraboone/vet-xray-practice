@@ -34,6 +34,40 @@
         "measurement": "The measurement should be done at the caudal border of the scapula.",
         "center": "The center of the primary beam should be at the caudal border of the scapula."
       }
+    },
+    {
+      "id": "canine-lateral-abdomen",
+      "title": "Canine lateral abdomen",
+      "species": "dog",
+      "image": {
+        "src": "images/Dog_lateral.jpg",
+        "width": 3451,
+        "height": 2850
+      },
+      "instructions": "Set the cranial, caudal, dorsal, and ventral borders. Mark the required measurement location and the primary beam center point.",
+      "answer": {
+        "borders": {
+          "top": 790,
+          "right": 2600,
+          "bottom": 1530,
+          "left": 1750
+        },
+        "measurement": { "x": 2015, "y": 1111 },
+        "center": { "x": 2015, "y": 1111 }
+      },
+      "tolerances": {
+        "borderPixels": 30,
+        "measurementPixels": 50,
+        "centerPixels": 50
+      },
+      "feedback": {
+        "top": "The top of the collimation should be about 1 inch above the spine",
+        "right": "The caudal border of the collimation should be around the greater trochanter of the femur",
+        "bottom": "The bottom of the collimation should be about 1 inch from the bottom of the ribs",
+        "left": "The cranial border of the collimation should be cranial to the xiphoid process",
+        "measurement": "The measurement should be done at the caudal caudal aspect of the 13th rib.",
+        "center": "The center of the primary beam should be caudal to the 13th rib."
+      }
     }
   ]
 }
