@@ -302,6 +302,14 @@ select {
   cursor: default;
 }
 
+.section-controls {
+  margin-top: 12px;
+}
+
+.section-controls .selection-mode {
+  margin-top: 0;
+}
+
 @media (max-width: 600px) {
   .app {
     width: min(100% - 20px, 1100px);

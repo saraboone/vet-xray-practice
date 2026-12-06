@@ -19,6 +19,22 @@
         </select>
       </section>
 
+      <div id="section-controls" class="section-controls" hidden>
+        <div class="selection-mode" aria-label="Practice section">
+          <button id="measure-mode" type="button" class="mode-button active" aria-pressed="true">Measurement location</button>
+          <button id="center-mode" type="button" class="mode-button" aria-pressed="false">Central beam location</button>
+          <button id="borders-mode" type="button" class="mode-button" aria-pressed="false">Collimation borders</button>
+        </div>
+
+        <div id="border-edge-controls" class="border-edge-controls" hidden>
+          <button type="button" class="edge-button active" data-edge="top">Top</button>
+          <button type="button" class="edge-button" data-edge="right">Right</button>
+          <button type="button" class="edge-button" data-edge="bottom">Bottom</button>
+          <button type="button" class="edge-button" data-edge="left">Left</button>
+          <button id="clear-borders" type="button" disabled>Clear borders</button>
+        </div>
+      </div>
+
       <section id="view-details" class="view-details" hidden>
         <div class="details-row">
           <h2 id="view-title"></h2>
@@ -45,20 +61,6 @@
             <span id="correct-left-border" class="correct-collimation-border correct-left-border" hidden aria-hidden="true"></span>
           </div>
         </figure>
-
-        <div class="selection-mode" aria-label="Point selection mode">
-          <button id="measure-mode" type="button" class="mode-button active" aria-pressed="true">Measurement location</button>
-          <button id="center-mode" type="button" class="mode-button" aria-pressed="false">Central beam location</button>
-          <button id="borders-mode" type="button" class="mode-button" aria-pressed="false">Collimation borders</button>
-        </div>
-
-        <div id="border-edge-controls" class="border-edge-controls" hidden>
-          <button type="button" class="edge-button active" data-edge="top">Top</button>
-          <button type="button" class="edge-button" data-edge="right">Right</button>
-          <button type="button" class="edge-button" data-edge="bottom">Bottom</button>
-          <button type="button" class="edge-button" data-edge="left">Left</button>
-          <button id="clear-borders" type="button" disabled>Clear borders</button>
-        </div>
 
         <div id="measurement-result" class="point-result measurement-result" hidden aria-live="polite"></div>
         <div id="center-result" class="point-result center-result" hidden aria-live="polite"></div>

@@ -1,4 +1,5 @@
 const viewSelect = document.querySelector("#view-select");
+const sectionControls = document.querySelector("#section-controls");
 const viewDetails = document.querySelector("#view-details");
 const viewTitle = document.querySelector("#view-title");
 const viewSpecies = document.querySelector("#view-species");
@@ -198,7 +199,7 @@ function renderCenterMarker() {
 
     centerResult.className = `point-result center-result ${centerGrade.pass ? "pass" : "fail"}`;
     centerResult.textContent = centerGrade.pass
-      ? `Correct — ${Math.round(distance)} px from the center location (within the ${tolerance} px tolerance).`
+      ? `Correct.`
       : activeView.feedback?.center || "That center location is not correct.";
   }
   updateFeedbackVisibility();
@@ -276,6 +277,7 @@ function selectView(id) {
     borders = { top: null, right: null, bottom: null, left: null };
     borderGrades = {};
     viewDetails.hidden = true;
+    sectionControls.hidden = true;
     renderMeasurementMarker();
     renderCenterMarker();
     renderBorders();
@@ -316,6 +318,7 @@ function selectView(id) {
   xrayImage.src = view.image.src;
   xrayImage.alt = `${view.title} source image`;
   viewDetails.hidden = false;
+  sectionControls.hidden = false;
 }
 
 viewSelect.addEventListener("change", (event) => selectView(event.target.value));
@@ -365,7 +368,7 @@ imageWrap.addEventListener("click", (event) => {
     centerGrade = {
       pass,
       message: pass
-        ? `Correct — ${Math.round(distance)} px from the center location (within the ${tolerance} px tolerance).`
+        ? `Correct.`
         : activeView.feedback?.center || "That center location is not correct.",
     };
 
