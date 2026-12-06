@@ -68,6 +68,40 @@
         "measurement": "The measurement should be done at the caudal caudal aspect of the 13th rib.",
         "center": "The center of the primary beam should be caudal to the 13th rib."
       }
+    },
+    {
+      "id": "canine-lateral-shoulder",
+      "title": "Canine lateral shoulder",
+      "species": "dog",
+      "image": {
+        "src": "images/Dog_lateral.jpg",
+        "width": 3451,
+        "height": 2850
+      },
+      "instructions": "Set the cranial, caudal, dorsal, and ventral borders. Mark the required measurement location and the primary beam center point.",
+      "answer": {
+        "borders": {
+          "top": 975,
+          "right": 1230,
+          "bottom": 1890,
+          "left": 875
+        },
+        "measurement": { "x": 975, "y": 1270 },
+        "center": { "x": 950, "y": 1270 }
+      },
+      "tolerances": {
+        "borderPixels": 30,
+        "measurementPixels": 50,
+        "centerPixels": 50
+      },
+      "feedback": {
+        "top": "The top of the collimation should include the distal portion of the scapula",
+        "right": "The caudal border of the collimation should be just a bit to the right of the humerus",
+        "bottom": "The bottom of the collimation should include the proximal portion of the humerus",
+        "left": "The cranial border of the collimation should be cranial to the humerus",
+        "measurement": "The measurement should be done at the level of the shoulder joint.",
+        "center": "The center of the primary beam should be over the scapulohumeral joint."
+      }
     }
   ]
 }
