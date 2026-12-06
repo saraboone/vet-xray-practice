@@ -6,7 +6,7 @@
       "title": "Canine lateral thorax",
       "species": "dog",
       "image": {
-        "src": "../images/Dog_lateral.jpg",
+        "src": "images/Dog_lateral.jpg",
         "width": 3451,
         "height": 2850
       },

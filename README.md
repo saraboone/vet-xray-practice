@@ -15,7 +15,16 @@ A view contains:
 - `answer.center`: the correct primary beam center point.
 - `tolerances`: allowed source-pixel distance for borders and source-pixel radius for measurement and center answers.
 - `feedback`: short feedback shown for each missed or checked selection.
-- `clinicalStatus`: `draft`, `needsReview`, or `approved`.
+
+## Running the page
+
+From this directory, start a local static server:
+
+```bash
+python3 -m http.server 8000
+```
+
+Then open `http://localhost:8000`. Keep the server running when changing and testing view data.
 
 ## Entering a correct answer
 
@@ -50,6 +59,5 @@ Use the source image's original dimensions rather than the on-screen display dim
 4. Enter the borders, measurement point, and center coordinates.
 5. Set `tolerances` for the view.
 6. Add feedback text if the view needs specific explanations.
-7. Have a qualified reviewer set `clinicalStatus` to `approved` only after clinical verification.
 
 The data should validate against `schema/views.schema.json`. Coordinates for a view must remain within its declared image width and height.
