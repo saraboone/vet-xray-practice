@@ -128,25 +128,27 @@ function renderMeasurementMarker() {
   measurementMarker.style.top = `${(measurementPoint.y / imageHeight) * displayedHeight}px`;
   measurementMarker.hidden = false;
 
+  const showCorrectOverlay = measurementGrade && !measurementGrade.pass;
+
   correctMeasurementMarker.style.left = `${(correct.x / imageWidth) * displayedWidth}px`;
   correctMeasurementMarker.style.top = `${(correct.y / imageHeight) * displayedHeight}px`;
-  correctMeasurementMarker.hidden = false;
+  correctMeasurementMarker.hidden = !showCorrectOverlay;
 
   const diameter = tolerance * 2 * scale;
   measurementToleranceRing.style.left = `${(correct.x / imageWidth) * displayedWidth}px`;
   measurementToleranceRing.style.top = `${(correct.y / imageHeight) * displayedHeight}px`;
   measurementToleranceRing.style.width = `${diameter}px`;
   measurementToleranceRing.style.height = `${diameter}px`;
-  measurementToleranceRing.hidden = false;
+  measurementToleranceRing.hidden = !showCorrectOverlay;
 
   clearMeasurementButton.disabled = false;
   measurementCoordinates.textContent = `Measurement point: x ${measurementPoint.x}, y ${measurementPoint.y}`;
 
   if (measurementGrade) {
-    measurementResult.hidden = false;
     measurementResult.className = `measurement-result ${measurementGrade.pass ? "pass" : "fail"}`;
     measurementResult.textContent = measurementGrade.message;
   }
+  updateFeedbackVisibility();
 }
 
 function renderCenterMarker() {
@@ -173,22 +175,23 @@ function renderCenterMarker() {
   centerMarker.style.top = `${(centerPoint.y / imageHeight) * displayedHeight}px`;
   centerMarker.hidden = false;
 
+  const showCorrectOverlay = centerGrade && !centerGrade.pass;
+
   correctCenterMarker.style.left = `${(correct.x / imageWidth) * displayedWidth}px`;
   correctCenterMarker.style.top = `${(correct.y / imageHeight) * displayedHeight}px`;
-  correctCenterMarker.hidden = false;
+  correctCenterMarker.hidden = !showCorrectOverlay;
 
   const diameter = tolerance * 2 * scale;
   centerToleranceRing.style.left = `${(correct.x / imageWidth) * displayedWidth}px`;
   centerToleranceRing.style.top = `${(correct.y / imageHeight) * displayedHeight}px`;
   centerToleranceRing.style.width = `${diameter}px`;
   centerToleranceRing.style.height = `${diameter}px`;
-  centerToleranceRing.hidden = false;
+  centerToleranceRing.hidden = !showCorrectOverlay;
 
   clearCenterButton.disabled = false;
   centerCoordinates.textContent = `Center point: x ${centerPoint.x}, y ${centerPoint.y}`;
 
   if (centerGrade) {
-    centerResult.hidden = false;
     centerResult.className = `center-result ${centerGrade.pass ? "pass" : "fail"}`;
     centerResult.textContent = centerGrade.message;
   }
@@ -224,7 +227,8 @@ function renderBorders() {
       userElement.hidden = true;
     }
 
-    if (borders[edge] !== null && correct[edge] !== null) {
+    const edgeGrade = borderGrades[edge];
+    if (borders[edge] !== null && correct[edge] !== null && edgeGrade && !edgeGrade.pass) {
       if (edge === "top" || edge === "bottom") {
         correctElement.style.top = `${(correct[edge] / imageHeight) * displayedHeight}px`;
       } else {
@@ -241,7 +245,6 @@ function renderBorders() {
 
   const grades = Object.values(borderGrades);
   if (grades.length > 0) {
-    bordersResult.hidden = false;
     const incorrect = grades.filter((grade) => !grade.pass);
     if (incorrect.length === 0) {
       bordersResult.className = "point-result pass";
@@ -250,9 +253,8 @@ function renderBorders() {
       bordersResult.className = "point-result fail";
       bordersResult.textContent = incorrect.map((grade) => `${grade.edge}: ${activeView.feedback[grade.edge]}`).join(" ");
     }
-  } else {
-    bordersResult.hidden = true;
   }
+  updateFeedbackVisibility();
 }
 
 function selectView(id) {
@@ -412,6 +414,7 @@ bordersModeButton.addEventListener("click", () => {
   centerModeButton.setAttribute("aria-pressed", "false");
   borderEdgeControls.hidden = false;
   renderBorders();
+  updateFeedbackVisibility();
   statusText.textContent = `Borders mode active. Select or drag the ${activeBorderEdge} border.`;
 });
 
@@ -424,6 +427,7 @@ measureModeButton.addEventListener("click", () => {
   bordersModeButton.classList.remove("active");
   bordersModeButton.setAttribute("aria-pressed", "false");
   borderEdgeControls.hidden = true;
+  updateFeedbackVisibility();
   statusText.textContent = "Measurement mode active. Click on the image to select the measurement point.";
 });
 
@@ -436,6 +440,7 @@ centerModeButton.addEventListener("click", () => {
   bordersModeButton.classList.remove("active");
   bordersModeButton.setAttribute("aria-pressed", "false");
   borderEdgeControls.hidden = true;
+  updateFeedbackVisibility();
   statusText.textContent = "Center mode active. Click on the image to select the central beam point.";
 });
 
@@ -477,3 +482,9 @@ imageWrap.addEventListener("pointerup", () => {
 });
 
 window.addEventListener("resize", fitImageToStage);
+
+function updateFeedbackVisibility() {
+  measurementResult.hidden = selectionMode !== "measurement" || !measurementGrade;
+  centerResult.hidden = selectionMode !== "center" || !centerGrade;
+  bordersResult.hidden = selectionMode !== "borders" || Object.keys(borderGrades).length === 0;
+}
