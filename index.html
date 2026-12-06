@@ -35,16 +35,34 @@
             <span id="center-marker" class="center-marker" hidden aria-hidden="true"></span>
             <span id="correct-center-marker" class="correct-marker center-correct-marker" hidden aria-hidden="true"></span>
             <span id="center-tolerance-ring" class="tolerance-ring" hidden aria-hidden="true"></span>
+            <span id="top-border" class="collimation-border top-border" hidden aria-hidden="true"></span>
+            <span id="right-border" class="collimation-border right-border" hidden aria-hidden="true"></span>
+            <span id="bottom-border" class="collimation-border bottom-border" hidden aria-hidden="true"></span>
+            <span id="left-border" class="collimation-border left-border" hidden aria-hidden="true"></span>
+            <span id="correct-top-border" class="correct-collimation-border correct-top-border" hidden aria-hidden="true"></span>
+            <span id="correct-right-border" class="correct-collimation-border correct-right-border" hidden aria-hidden="true"></span>
+            <span id="correct-bottom-border" class="correct-collimation-border correct-bottom-border" hidden aria-hidden="true"></span>
+            <span id="correct-left-border" class="correct-collimation-border correct-left-border" hidden aria-hidden="true"></span>
           </div>
         </figure>
 
         <div class="selection-mode" aria-label="Point selection mode">
           <button id="measure-mode" type="button" class="mode-button active" aria-pressed="true">Measurement location</button>
           <button id="center-mode" type="button" class="mode-button" aria-pressed="false">Central beam location</button>
+          <button id="borders-mode" type="button" class="mode-button" aria-pressed="false">Collimation borders</button>
+        </div>
+
+        <div id="border-edge-controls" class="border-edge-controls" hidden>
+          <button type="button" class="edge-button active" data-edge="top">Top</button>
+          <button type="button" class="edge-button" data-edge="right">Right</button>
+          <button type="button" class="edge-button" data-edge="bottom">Bottom</button>
+          <button type="button" class="edge-button" data-edge="left">Left</button>
+          <button id="clear-borders" type="button" disabled>Clear borders</button>
         </div>
 
         <div id="measurement-result" class="point-result measurement-result" hidden aria-live="polite"></div>
         <div id="center-result" class="point-result center-result" hidden aria-live="polite"></div>
+        <div id="borders-result" class="point-result" hidden aria-live="polite"></div>
 
         <div class="selection-controls">
           <button id="clear-measurement" type="button" disabled>Clear measurement point</button>

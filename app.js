@@ -20,6 +20,24 @@ const measurementCoordinates = document.querySelector("#measurement-coordinates"
 const centerCoordinates = document.querySelector("#center-coordinates");
 const measureModeButton = document.querySelector("#measure-mode");
 const centerModeButton = document.querySelector("#center-mode");
+const bordersModeButton = document.querySelector("#borders-mode");
+const borderEdgeControls = document.querySelector("#border-edge-controls");
+const clearBordersButton = document.querySelector("#clear-borders");
+const bordersResult = document.querySelector("#borders-result");
+
+const borderElements = {
+  top: document.querySelector("#top-border"),
+  right: document.querySelector("#right-border"),
+  bottom: document.querySelector("#bottom-border"),
+  left: document.querySelector("#left-border"),
+};
+
+const correctBorderElements = {
+  top: document.querySelector("#correct-top-border"),
+  right: document.querySelector("#correct-right-border"),
+  bottom: document.querySelector("#correct-bottom-border"),
+  left: document.querySelector("#correct-left-border"),
+};
 
 let views = [];
 let activeView = null;
@@ -28,6 +46,10 @@ let measurementGrade = null;
 let centerPoint = null;
 let centerGrade = null;
 let selectionMode = "measurement";
+let borders = { top: null, right: null, bottom: null, left: null };
+let activeBorderEdge = "top";
+let borderGrades = {};
+let draggingBorder = false;
 
 async function loadViews() {
   statusText.textContent = "Loading views...";
@@ -172,6 +194,67 @@ function renderCenterMarker() {
   }
 }
 
+function renderBorders() {
+  if (!activeView) {
+    Object.values(borderElements).forEach((element) => (element.hidden = true));
+    Object.values(correctBorderElements).forEach((element) => (element.hidden = true));
+    bordersResult.hidden = true;
+    borderEdgeControls.hidden = true;
+    return;
+  }
+
+  const imageWidth = activeView.image.width;
+  const imageHeight = activeView.image.height;
+  const displayedWidth = imageWrap.clientWidth;
+  const displayedHeight = imageWrap.clientHeight;
+  const correct = activeView.answer.borders;
+
+  for (const edge of ["top", "right", "bottom", "left"]) {
+    const userElement = borderElements[edge];
+    const correctElement = correctBorderElements[edge];
+
+    if (borders[edge] !== null) {
+      if (edge === "top" || edge === "bottom") {
+        userElement.style.top = `${(borders[edge] / imageHeight) * displayedHeight}px`;
+      } else {
+        userElement.style.left = `${(borders[edge] / imageWidth) * displayedWidth}px`;
+      }
+      userElement.hidden = false;
+    } else {
+      userElement.hidden = true;
+    }
+
+    if (borders[edge] !== null && correct[edge] !== null) {
+      if (edge === "top" || edge === "bottom") {
+        correctElement.style.top = `${(correct[edge] / imageHeight) * displayedHeight}px`;
+      } else {
+        correctElement.style.left = `${(correct[edge] / imageWidth) * displayedWidth}px`;
+      }
+      correctElement.hidden = false;
+    } else {
+      correctElement.hidden = true;
+    }
+  }
+
+  clearBordersButton.disabled = Object.values(borders).every((value) => value === null);
+  borderEdgeControls.hidden = selectionMode !== "borders";
+
+  const grades = Object.values(borderGrades);
+  if (grades.length > 0) {
+    bordersResult.hidden = false;
+    const incorrect = grades.filter((grade) => !grade.pass);
+    if (incorrect.length === 0) {
+      bordersResult.className = "point-result pass";
+      bordersResult.textContent = "All selected borders are within tolerance.";
+    } else {
+      bordersResult.className = "point-result fail";
+      bordersResult.textContent = incorrect.map((grade) => `${grade.edge}: ${activeView.feedback[grade.edge]}`).join(" ");
+    }
+  } else {
+    bordersResult.hidden = true;
+  }
+}
+
 function selectView(id) {
   const view = views.find((item) => item.id === id);
 
@@ -181,9 +264,12 @@ function selectView(id) {
     measurementGrade = null;
     centerPoint = null;
     centerGrade = null;
+    borders = { top: null, right: null, bottom: null, left: null };
+    borderGrades = {};
     viewDetails.hidden = true;
     renderMeasurementMarker();
     renderCenterMarker();
+    renderBorders();
     statusText.textContent = "";
     return;
   }
@@ -193,16 +279,22 @@ function selectView(id) {
   measurementGrade = null;
   centerPoint = null;
   centerGrade = null;
+  borders = { top: null, right: null, bottom: null, left: null };
+  borderGrades = {};
   selectionMode = "measurement";
   measureModeButton.classList.add("active");
   measureModeButton.setAttribute("aria-pressed", "true");
   centerModeButton.classList.remove("active");
   centerModeButton.setAttribute("aria-pressed", "false");
+  bordersModeButton.classList.remove("active");
+  bordersModeButton.setAttribute("aria-pressed", "false");
+  borderEdgeControls.hidden = true;
   viewTitle.textContent = view.title;
   viewSpecies.textContent = view.species;
   viewInstructions.textContent = view.instructions || "";
   renderMeasurementMarker();
   renderCenterMarker();
+  renderBorders();
 
   xrayImage.onload = () => {
     fitImageToStage();
@@ -270,8 +362,31 @@ imageWrap.addEventListener("click", (event) => {
 
     renderCenterMarker();
     statusText.textContent = pass ? "Center point correct." : "Center point outside the tolerance radius.";
+  } else if (selectionMode === "borders") {
+    setBorderFromPoint(x, y);
   }
 });
+
+function setBorderFromPoint(x, y) {
+  if (!activeView || selectionMode !== "borders") return;
+
+  const edge = activeBorderEdge;
+  const value = edge === "top" || edge === "bottom" ? y : x;
+  borders[edge] = value;
+  const correct = activeView.answer.borders[edge];
+  const tolerance = activeView.tolerances.borderPixels;
+  const pass = correct !== null && Math.abs(value - correct) <= tolerance;
+
+  borderGrades[edge] = {
+    edge,
+    pass,
+  };
+
+  renderBorders();
+  statusText.textContent = pass
+    ? `${edge[0].toUpperCase() + edge.slice(1)} border is correct.`
+    : `${edge[0].toUpperCase() + edge.slice(1)} border is outside the tolerance.`;
+}
 
 clearMeasurementButton.addEventListener("click", () => {
   measurementPoint = null;
@@ -287,12 +402,28 @@ clearCenterButton.addEventListener("click", () => {
   statusText.textContent = "Center point cleared.";
 });
 
+bordersModeButton.addEventListener("click", () => {
+  selectionMode = "borders";
+  bordersModeButton.classList.add("active");
+  bordersModeButton.setAttribute("aria-pressed", "true");
+  measureModeButton.classList.remove("active");
+  measureModeButton.setAttribute("aria-pressed", "false");
+  centerModeButton.classList.remove("active");
+  centerModeButton.setAttribute("aria-pressed", "false");
+  borderEdgeControls.hidden = false;
+  renderBorders();
+  statusText.textContent = `Borders mode active. Select or drag the ${activeBorderEdge} border.`;
+});
+
 measureModeButton.addEventListener("click", () => {
   selectionMode = "measurement";
   measureModeButton.classList.add("active");
   measureModeButton.setAttribute("aria-pressed", "true");
   centerModeButton.classList.remove("active");
   centerModeButton.setAttribute("aria-pressed", "false");
+  bordersModeButton.classList.remove("active");
+  bordersModeButton.setAttribute("aria-pressed", "false");
+  borderEdgeControls.hidden = true;
   statusText.textContent = "Measurement mode active. Click on the image to select the measurement point.";
 });
 
@@ -302,7 +433,47 @@ centerModeButton.addEventListener("click", () => {
   centerModeButton.setAttribute("aria-pressed", "true");
   measureModeButton.classList.remove("active");
   measureModeButton.setAttribute("aria-pressed", "false");
+  bordersModeButton.classList.remove("active");
+  bordersModeButton.setAttribute("aria-pressed", "false");
+  borderEdgeControls.hidden = true;
   statusText.textContent = "Center mode active. Click on the image to select the central beam point.";
+});
+
+for (const edgeButton of document.querySelectorAll(".edge-button")) {
+  edgeButton.addEventListener("click", () => {
+    activeBorderEdge = edgeButton.dataset.edge;
+    document.querySelectorAll(".edge-button").forEach((button) => button.classList.remove("active"));
+    edgeButton.classList.add("active");
+    statusText.textContent = `${activeBorderEdge[0].toUpperCase() + activeBorderEdge.slice(1)} border selected. Click or drag on the image.`;
+  });
+}
+
+clearBordersButton.addEventListener("click", () => {
+  borders = { top: null, right: null, bottom: null, left: null };
+  borderGrades = {};
+  renderBorders();
+  statusText.textContent = "All collimation borders cleared.";
+});
+
+imageWrap.addEventListener("pointerdown", (event) => {
+  if (!activeView || selectionMode !== "borders") return;
+  draggingBorder = true;
+  imageWrap.setPointerCapture(event.pointerId);
+});
+
+imageWrap.addEventListener("pointermove", (event) => {
+  if (!draggingBorder || !activeView || selectionMode !== "borders") return;
+
+  const rect = imageWrap.getBoundingClientRect();
+  const displayedX = Math.max(0, Math.min(rect.width, event.clientX - rect.left));
+  const displayedY = Math.max(0, Math.min(rect.height, event.clientY - rect.top));
+  const x = Math.round((displayedX / rect.width) * activeView.image.width);
+  const y = Math.round((displayedY / rect.height) * activeView.image.height);
+  setBorderFromPoint(x, y);
+});
+
+imageWrap.addEventListener("pointerup", () => {
+  draggingBorder = false;
 });
 
 window.addEventListener("resize", fitImageToStage);
