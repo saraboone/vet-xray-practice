@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "views.schema.json",
+  "title": "Veterinary X-ray Practice Views",
+  "type": "object",
+  "required": ["coordinateSpace", "views"],
+  "properties": {
+    "coordinateSpace": {
+      "type": "string",
+      "const": "sourcePixels"
+    },
+    "views": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/view" }
+    }
+  },
+  "$defs": {
+    "nullableNumber": {
+      "type": ["number", "null"]
+    },
+    "point": {
+      "type": "object",
+      "required": ["x", "y"],
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" }
+      },
+      "additionalProperties": false
+    },
+    "answerPoint": {
+      "type": "object",
+      "required": ["x", "y"],
+      "properties": {
+        "x": { "$ref": "#/$defs/nullableNumber" },
+        "y": { "$ref": "#/$defs/nullableNumber" }
+      },
+      "additionalProperties": false
+    },
+    "view": {
+      "type": "object",
+      "required": ["id", "title", "species", "image", "answer"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "title": { "type": "string", "minLength": 1 },
+        "species": { "type": "string", "minLength": 1 },
+        "image": {
+          "type": "object",
+          "required": ["src", "width", "height"],
+          "properties": {
+            "src": { "type": "string", "minLength": 1 },
+            "width": { "type": "integer", "exclusiveMinimum": 0 },
+            "height": { "type": "integer", "exclusiveMinimum": 0 }
+          },
+          "additionalProperties": false
+        },
+        "instructions": { "type": "string" },
+        "answer": {
+          "type": "object",
+          "required": ["borders", "measurement", "center"],
+          "properties": {
+            "borders": {
+              "type": "object",
+              "required": ["top", "right", "bottom", "left"],
+              "properties": {
+                "top": { "$ref": "#/$defs/nullableNumber" },
+                "right": { "$ref": "#/$defs/nullableNumber" },
+                "bottom": { "$ref": "#/$defs/nullableNumber" },
+                "left": { "$ref": "#/$defs/nullableNumber" }
+              },
+              "additionalProperties": false
+            },
+            "measurement": { "$ref": "#/$defs/answerPoint" },
+            "center": { "$ref": "#/$defs/answerPoint" }
+          },
+          "additionalProperties": false
+        },
+        "tolerances": {
+          "type": "object",
+          "required": ["borderPixels", "measurementPixels", "centerPixels"],
+          "properties": {
+            "borderPixels": { "type": "number", "minimum": 0 },
+            "measurementPixels": { "type": "number", "minimum": 0 },
+            "centerPixels": { "type": "number", "minimum": 0 }
+          },
+          "additionalProperties": false
+        },
+        "feedback": {
+          "type": "object",
+          "properties": {
+            "top": { "type": "string" },
+            "right": { "type": "string" },
+            "bottom": { "type": "string" },
+            "left": { "type": "string" },
+            "measurement": { "type": "string" },
+            "center": { "type": "string" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

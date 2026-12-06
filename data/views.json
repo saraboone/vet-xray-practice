@@ -1,0 +1,39 @@
+{
+  "coordinateSpace": "sourcePixels",
+  "views": [
+    {
+      "id": "canine-lateral-thorax",
+      "title": "Canine lateral thorax",
+      "species": "dog",
+      "image": {
+        "src": "../images/Dog_lateral.jpg",
+        "width": 3451,
+        "height": 2850
+      },
+      "instructions": "Set the cranial, caudal, dorsal, and ventral borders. Mark the required measurement location and the primary beam center point.",
+      "answer": {
+        "borders": {
+          "top": 815,
+          "right": 1870,
+          "bottom": 1600,
+          "left": 955
+        },
+        "measurement": { "x": 1196, "y": 984 },
+        "center": { "x": 1250, "y": 1050 }
+      },
+      "tolerances": {
+        "borderPixels": 30,
+        "measurementPixels": 50,
+        "centerPixels": 50
+      },
+      "feedback": {
+        "top": "Check the dorsal/cranial border for this lateral view.",
+        "right": "Check the cranial border for this lateral view.",
+        "bottom": "Check the ventral border for this lateral view.",
+        "left": "Check the caudal border for this lateral view.",
+        "measurement": "Check the measurement location.",
+        "center": "Check the primary beam center point."
+      }
+    }
+  ]
+}
