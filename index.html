@@ -27,8 +27,20 @@
         <p id="view-instructions"></p>
 
         <figure class="image-stage">
-          <img id="xray-image" alt="Selected x-ray view" />
+          <div id="image-wrap" class="image-wrap">
+            <img id="xray-image" alt="Selected x-ray view" />
+            <span id="measurement-marker" class="measurement-marker" hidden aria-hidden="true"></span>
+            <span id="correct-marker" class="correct-marker" hidden aria-hidden="true"></span>
+            <span id="tolerance-ring" class="tolerance-ring" hidden aria-hidden="true"></span>
+          </div>
         </figure>
+
+        <div id="measurement-result" class="measurement-result" hidden aria-live="polite"></div>
+
+        <div class="selection-controls">
+          <button id="clear-measurement" type="button" disabled>Clear measurement point</button>
+          <span id="measurement-coordinates">No measurement point selected</span>
+        </div>
       </section>
 
       <p id="status" role="status"></p>

@@ -87,10 +87,94 @@ select {
   object-fit: contain;
 }
 
+.image-wrap {
+  position: relative;
+  display: inline-block;
+  cursor: crosshair;
+  line-height: 0;
+}
+
+.measurement-marker {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 3px solid #ffcc00;
+  border-radius: 50%;
+  background: rgba(255, 204, 0, 0.28);
+  box-shadow: 0 0 0 2px rgba(23, 32, 51, 0.9);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.correct-marker {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 3px solid #32d6c7;
+  border-radius: 50%;
+  background: rgba(50, 214, 199, 0.22);
+  box-shadow: 0 0 0 2px rgba(23, 32, 51, 0.9);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.tolerance-ring {
+  position: absolute;
+  border: 2px dashed #32d6c7;
+  border-radius: 50%;
+  background: rgba(50, 214, 199, 0.08);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.selection-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.selection-controls button {
+  padding: 8px 12px;
+  border: 1px solid #abb5c5;
+  border-radius: 6px;
+  background: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+.selection-controls button:disabled {
+  color: #9aa3b1;
+  cursor: default;
+}
+
 #status {
   min-height: 24px;
   margin: 12px 0 0;
   color: #68748a;
+}
+
+#measurement-coordinates {
+  color: #68748a;
+}
+
+.measurement-result {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.measurement-result.pass {
+  color: #155e45;
+  background: #def7ec;
+  border: 1px solid #91dabd;
+}
+
+.measurement-result.fail {
+  color: #873b32;
+  background: #fff0ed;
+  border: 1px solid #efb3a9;
 }
 
 @media (max-width: 600px) {

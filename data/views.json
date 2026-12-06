@@ -27,12 +27,12 @@
         "centerPixels": 50
       },
       "feedback": {
-        "top": "Check the dorsal/cranial border for this lateral view.",
-        "right": "Check the cranial border for this lateral view.",
-        "bottom": "Check the ventral border for this lateral view.",
-        "left": "Check the caudal border for this lateral view.",
-        "measurement": "Check the measurement location.",
-        "center": "Check the primary beam center point."
+        "top": "The top of the collimation should be about 1 inch above the spine",
+        "right": "The caudal border of the collimation should be around L1",
+        "bottom": "The bottom of the collimation should be about 1 inch from the bottom of the ribs",
+        "left": "The cranial border of the collimation should be at the thoracic inlet",
+        "measurement": "The measurement should be done at the caudal border of the scapula.",
+        "center": "The center of the primary beam should be at the caudal border of the scapula."
       }
     }
   ]
