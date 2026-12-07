@@ -129,11 +129,45 @@
         "centerPixels": 50
       },
       "feedback": {
-        "top": "The top of the collimation should include proximal to the shoulder",
+        "top": "The top of the collimation should be proximal to the shoulder",
         "right": "The right border of the collimation should be just a bit to the right of the humerus",
         "bottom": "The bottom of the collimation should be just distal to the elbow",
         "left": "The left border of the collimation should be cranial to the humerus",
         "measurement": "The measurement should be done at the level of the shoulder joint.",
+        "center": "The center of the primary beam should be at the midshaft of the humerus."
+      }
+    },
+    {
+      "id": "canine-cd-cr-humerus",
+      "title": "Canine CaudoCranial humerus",
+      "species": "dog",
+      "image": {
+        "src": "images/humerus-cdcr.jpeg",
+        "width": 1081,
+        "height": 1113
+      },
+      "instructions": "Set the cranial, caudal, dorsal, and ventral borders. Mark the required measurement location and the primary beam center point.",
+      "answer": {
+        "borders": {
+          "top": 325,
+          "right": 620,
+          "bottom": 710,
+          "left": 505
+        },
+        "measurement": { "x": 570, "y": 490 },
+        "center": { "x": 565, "y": 520 }
+      },
+      "tolerances": {
+        "borderPixels": 30,
+        "measurementPixels": 50,
+        "centerPixels": 50
+      },
+      "feedback": {
+        "top": "The top of the collimation should be proximal to the shoulder",
+        "right": "The right border of the collimation should be just a bit to the right of the humerus",
+        "bottom": "The bottom of the collimation should be just distal to the elbow",
+        "left": "The left border of the collimation should be cranial to the humerus",
+        "measurement": "The measurement should be done midshaft of the humerus toward the proximal aspect; across at the level of T1.",
         "center": "The center of the primary beam should be at the midshaft of the humerus."
       }
     }
