@@ -139,7 +139,7 @@
     },
     {
       "id": "canine-cd-cr-humerus",
-      "title": "Canine CaudoCranial humerus",
+      "title": "Canine caudocranial humerus",
       "species": "dog",
       "image": {
         "src": "images/humerus-cdcr.jpeg",
@@ -169,6 +169,40 @@
         "left": "The left border of the collimation should be cranial to the humerus",
         "measurement": "The measurement should be done midshaft of the humerus toward the proximal aspect; across at the level of T1.",
         "center": "The center of the primary beam should be at the midshaft of the humerus."
+      }
+    },
+    {
+      "id": "canine-crcd-elbow",
+      "title": "Canine craniocaudal elbow",
+      "species": "dog",
+      "image": {
+        "src": "images/elbow-crcd.jpeg",
+        "width": 943,
+        "height": 724
+      },
+      "instructions": "Set the cranial, caudal, dorsal, and ventral borders. Mark the required measurement location and the primary beam center point.",
+      "answer": {
+        "borders": {
+          "top": 260,
+          "right": 450,
+          "bottom": 500,
+          "left": 320
+        },
+        "measurement": { "x": 395, "y": 345 },
+        "center": { "x": 390, "y": 350 }
+      },
+      "tolerances": {
+        "borderPixels": 30,
+        "measurementPixels": 50,
+        "centerPixels": 50
+      },
+      "feedback": {
+        "top": "The top of the collimation should include the distal third of the humerus",
+        "right": "The right border of the collimation should be just a bit to the right of the elbow",
+        "bottom": "The bottom of the collimation should include the proximal third of the radius/ulna",
+        "left": "The left border of the collimation should be just a bit to the left of the elbow",
+        "measurement": "The measurement should be done at the thickest part of the elbow at the distal humerus.",
+        "center": "The center of the primary beam should be at the humeral condyles at the level of articulation."
       }
     }
   ]
