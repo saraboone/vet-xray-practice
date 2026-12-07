@@ -204,6 +204,40 @@
         "measurement": "The measurement should be done at the thickest part of the elbow at the distal humerus.",
         "center": "The center of the primary beam should be at the humeral condyles at the level of articulation."
       }
+    },
+    {
+      "id": "canine-lat-radius-ulna",
+      "title": "Canine lateral radius/ulna",
+      "species": "dog",
+      "image": {
+        "src": "images/radius-lat.jpeg",
+        "width": 1147,
+        "height": 928
+      },
+      "instructions": "Set the cranial, caudal, dorsal, and ventral borders. Mark the required measurement location and the primary beam center point.",
+      "answer": {
+        "borders": {
+          "top": 490,
+          "right": 820,
+          "bottom": 670,
+          "left": 316
+        },
+        "measurement": { "x": 726, "y": 546 },
+        "center": { "x": 545, "y": 580 }
+      },
+      "tolerances": {
+        "borderPixels": 30,
+        "measurementPixels": 50,
+        "centerPixels": 50
+      },
+      "feedback": {
+        "top": "The top of the collimation should be just proximal to the elbow",
+        "right": "The right border of the collimation should be just a bit to the right of the elbow",
+        "bottom": "The bottom of the collimation should be just below the ulna",
+        "left": "The left border of the collimation should be distal to the carpus",
+        "measurement": "The measurement should be done at the distal humerus.",
+        "center": "The center of the primary beam should be at the midshaft of the radius/ulna."
+      }
     }
   ]
 }
