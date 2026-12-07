@@ -71,6 +71,12 @@ async function loadViews() {
       viewSelect.append(option);
     }
 
+    const placeholder = viewSelect.options[0];
+    const sortedOptions = [...viewSelect.options]
+      .slice(1)
+      .sort((a, b) => a.textContent.localeCompare(b.textContent, undefined, { sensitivity: "base" }));
+    viewSelect.replaceChildren(placeholder, ...sortedOptions);
+
     statusText.textContent = `${views.length} view${views.length === 1 ? "" : "s"} available.`;
   } catch (error) {
     statusText.textContent = error.message;
