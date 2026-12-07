@@ -64,18 +64,25 @@ async function loadViews() {
     const data = await response.json();
     views = data.views;
 
-    for (const view of views) {
+    const sortedViews = [...views].sort((a, b) =>
+      a.title.localeCompare(b.title, undefined, { sensitivity: "base" })
+    );
+
+    viewSelect.replaceChildren();
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = "Select a view";
+    placeholder.selected = true;
+    viewSelect.append(placeholder);
+
+    for (const view of sortedViews) {
       const option = document.createElement("option");
       option.value = view.id;
       option.textContent = view.title;
       viewSelect.append(option);
     }
 
-    const placeholder = viewSelect.options[0];
-    const sortedOptions = [...viewSelect.options]
-      .slice(1)
-      .sort((a, b) => a.textContent.localeCompare(b.textContent, undefined, { sensitivity: "base" }));
-    viewSelect.replaceChildren(placeholder, ...sortedOptions);
+    viewSelect.value = "";
 
     statusText.textContent = `${views.length} view${views.length === 1 ? "" : "s"} available.`;
   } catch (error) {
