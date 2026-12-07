@@ -272,6 +272,40 @@
         "measurement": "The measurement should be done at the distal humerus.",
         "center": "The center of the primary beam should be at the midshaft of the radius/ulna."
       }
+    },
+    {
+      "id": "canine-lat-pelvis",
+      "title": "Canine lateral pelvis",
+      "species": "dog",
+      "image": {
+        "src": "images/Dog_lateral.jpg",
+        "width": 3451,
+        "height": 2850
+      },
+      "instructions": "Set the cranial, caudal, dorsal, and ventral borders. Mark the required measurement location and the primary beam center point.",
+      "answer": {
+        "borders": {
+          "top": 768,
+          "right": 2805,
+          "bottom": 1212,
+          "left": 2230
+        },
+        "measurement": { "x": 2615, "y": 1060 },
+        "center": { "x": 2615, "y": 1060 }
+      },
+      "tolerances": {
+        "borderPixels": 30,
+        "measurementPixels": 50,
+        "centerPixels": 50
+      },
+      "feedback": {
+        "top": "The top of the collimation should be just above the spine",
+        "right": "The right border of the collimation should be caudal to the ischium",
+        "bottom": "The bottom of the collimation should include the proximal portion of the femur",
+        "left": "The left border of the collimation should be slightly cranial to the wing of the ilium",
+        "measurement": "The measurement should be done at the greater trochanter of the femur.",
+        "center": "The center of the primary beam should be at the greater trochanter of the femur."
+      }
     }
   ]
 }
