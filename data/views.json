@@ -306,6 +306,40 @@
         "measurement": "The measurement should be done at the greater trochanter of the femur.",
         "center": "The center of the primary beam should be at the greater trochanter of the femur."
       }
+    },
+    {
+      "id": "canine-lat-thoracic-spine",
+      "title": "Canine lateral thoracic spine",
+      "species": "dog",
+      "image": {
+        "src": "images/Dog_lateral.jpg",
+        "width": 3451,
+        "height": 2850
+      },
+      "instructions": "Set the cranial, caudal, dorsal, and ventral borders. Mark the required measurement location and the primary beam center point.",
+      "answer": {
+        "borders": {
+          "top": 813,
+          "right": 1855,
+          "bottom": 1133,
+          "left": 995
+        },
+        "measurement": { "x": 885, "y": 1280 },
+        "center": { "x": 1366, "y": 956 }
+      },
+      "tolerances": {
+        "borderPixels": 30,
+        "measurementPixels": 50,
+        "centerPixels": 50
+      },
+      "feedback": {
+        "top": "The top of the collimation should be just above the spine",
+        "right": "The right border of the collimation should be around L1",
+        "bottom": "The bottom of the collimation should be just below the spine",
+        "left": "The left border of the collimation should be at C7",
+        "measurement": "The measurement should be done at the highest point of the sternum.",
+        "center": "The center of the primary beam should be at T6-T7."
+      }
     }
   ]
 }
