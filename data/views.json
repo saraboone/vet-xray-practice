@@ -207,7 +207,7 @@
     },
     {
       "id": "canine-lat-radius-ulna",
-      "title": "Canine lateral radius/ulna",
+      "title": "Canine mediolateral radius/ulna",
       "species": "dog",
       "image": {
         "src": "images/radius-lat.jpeg",
@@ -235,6 +235,40 @@
         "right": "The right border of the collimation should be just a bit to the right of the elbow",
         "bottom": "The bottom of the collimation should be just below the ulna",
         "left": "The left border of the collimation should be distal to the carpus",
+        "measurement": "The measurement should be done at the distal humerus.",
+        "center": "The center of the primary beam should be at the midshaft of the radius/ulna."
+      }
+    },
+    {
+      "id": "canine-crcd-radius-ulna",
+      "title": "Canine craniocaudal radius/ulna",
+      "species": "dog",
+      "image": {
+        "src": "images/radius-crcd.jpeg",
+        "width": 1154,
+        "height": 1065
+      },
+      "instructions": "Set the cranial, caudal, dorsal, and ventral borders. Mark the required measurement location and the primary beam center point.",
+      "answer": {
+        "borders": {
+          "top": 300,
+          "right": 626,
+          "bottom": 860,
+          "left": 530
+        },
+        "measurement": { "x": 570, "y": 355 },
+        "center": { "x": 585, "y": 585 }
+      },
+      "tolerances": {
+        "borderPixels": 30,
+        "measurementPixels": 50,
+        "centerPixels": 50
+      },
+      "feedback": {
+        "top": "The top of the collimation should be just proximal to the elbow",
+        "right": "The right border of the collimation should be just a bit to the right of the radius and ulna",
+        "bottom": "The bottom of the collimation should be just distal to the carpus",
+        "left": "The left border of the collimation should be just left of the ulna and radius",
         "measurement": "The measurement should be done at the distal humerus.",
         "center": "The center of the primary beam should be at the midshaft of the radius/ulna."
       }
