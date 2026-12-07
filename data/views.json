@@ -143,8 +143,8 @@
       "species": "dog",
       "image": {
         "src": "images/humerus-cdcr.jpeg",
-        "width": 1081,
-        "height": 1113
+        "width": 1187,
+        "height": 1153
       },
       "instructions": "Set the cranial, caudal, dorsal, and ventral borders. Mark the required measurement location and the primary beam center point.",
       "answer": {
