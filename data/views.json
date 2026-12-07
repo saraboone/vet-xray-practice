@@ -102,6 +102,40 @@
         "measurement": "The measurement should be done at the level of the shoulder joint.",
         "center": "The center of the primary beam should be over the scapulohumeral joint."
       }
+    },
+    {
+      "id": "canine-lateral-humerus",
+      "title": "Canine lateral humerus",
+      "species": "dog",
+      "image": {
+        "src": "images/humerus-lat.jpeg",
+        "width": 1081,
+        "height": 1113
+      },
+      "instructions": "Set the cranial, caudal, dorsal, and ventral borders. Mark the required measurement location and the primary beam center point.",
+      "answer": {
+        "borders": {
+          "top": 340,
+          "right": 670,
+          "bottom": 730,
+          "left": 490
+        },
+        "measurement": { "x": 555, "y": 400 },
+        "center": { "x": 555, "y": 540 }
+      },
+      "tolerances": {
+        "borderPixels": 30,
+        "measurementPixels": 50,
+        "centerPixels": 50
+      },
+      "feedback": {
+        "top": "The top of the collimation should include proximal to the shoulder",
+        "right": "The right border of the collimation should be just a bit to the right of the humerus",
+        "bottom": "The bottom of the collimation should be just distal to the elbow",
+        "left": "The left border of the collimation should be cranial to the humerus",
+        "measurement": "The measurement should be done at the level of the shoulder joint.",
+        "center": "The center of the primary beam should be at the midshaft of the humerus."
+      }
     }
   ]
 }
